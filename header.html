@@ -1,0 +1,245 @@
+<style>
+  .top-header {
+    background: linear-gradient(135deg, #2f2f2f, #4a4a4a);
+    border-bottom: 4px solid #f6c400;
+    padding: 0 40px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+  }
+
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 90px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .brand img {
+    height: 60px;
+    width: auto;
+    object-fit: contain;
+    background: white;
+    padding: 5px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+  }
+
+  .brand-text h1 {
+    margin: 0;
+    font-size: 26px;
+    color: #f6c400;
+  }
+
+  .brand-text span {
+    font-size: 13px;
+    color: #ddd;
+  }
+
+  .menu {
+    display: flex;
+    gap: 25px;
+  }
+
+  .menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    transition: .3s;
+    position: relative;
+  }
+
+  .menu a:hover {
+    color: #f6c400;
+  }
+
+  .menu a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background: #f6c400;
+    bottom: -8px;
+    right: 0;
+    transition: .3s;
+  }
+
+  .menu a:hover::after {
+    width: 100%;
+  }
+
+  .contact-btn {
+    background: #b71919;
+    color: white;
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: .3s;
+    display: inline-block;
+  }
+
+  .contact-btn:hover {
+    background: #f6c400;
+    color: #333;
+  }
+
+  .burger {
+    display: none;
+    background: #b71919;
+    border: 2px solid #f6c400;
+    border-radius: 8px;
+    width: 45px;
+    height: 42px;
+    cursor: pointer;
+    padding: 7px;
+  }
+
+  .burger span {
+    display: block;
+    height: 3px;
+    background: white;
+    margin: 5px 0;
+    border-radius: 4px;
+  }
+
+  .mobile-menu {
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+    .top-header {
+      padding: 0 18px;
+    }
+
+    .navbar {
+      height: 82px;
+    }
+
+    .brand img {
+      height: 52px;
+    }
+
+    .brand-text h1 {
+      font-size: 22px;
+    }
+
+    .brand-text span {
+      font-size: 11px;
+    }
+
+    .menu,
+    .contact-btn {
+      display: none;
+    }
+
+    .burger {
+      display: block;
+    }
+
+    .mobile-menu {
+      display: block;
+      position: fixed;
+      top: 86px;
+      right: -100%;
+      width: 280px;
+      height: calc(100vh - 86px);
+      background: linear-gradient(135deg, #2f2f2f, #4a4a4a);
+      border-left: 4px solid #f6c400;
+      box-shadow: -5px 0 20px rgba(0,0,0,0.3);
+      padding: 25px;
+      transition: .3s;
+      z-index: 998;
+    }
+
+    .mobile-menu.active {
+      right: 0;
+    }
+
+    .mobile-menu a {
+      display: block;
+      color: white;
+      text-decoration: none;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+      font-size: 17px;
+      font-weight: bold;
+    }
+
+    .mobile-menu a:hover {
+      color: #f6c400;
+    }
+
+    .mobile-contact {
+      margin-top: 22px;
+      background: #b71919;
+      color: white !important;
+      text-align: center;
+      border-radius: 8px;
+      border: 2px solid #f6c400 !important;
+      padding: 12px !important;
+    }
+
+    .mobile-contact:hover {
+      background: #f6c400;
+      color: #333 !important;
+    }
+  }
+</style>
+
+<header class="top-header">
+  <div class="navbar">
+
+    <div class="brand">
+      <img src="media/image.png" alt="شعار المتحدون">
+
+      <div class="brand-text">
+        <h1>المتحدون</h1>
+        <span>للمعدات والمقاولات الإنشائية</span>
+      </div>
+    </div>
+
+    <nav class="menu">
+      <a href="index.html">الرئيسية</a>
+      <a href="#">المنتجات</a>
+      <a href="#">المعدات</a>
+      <a href="#">المشاريع</a>
+      <a href="#">من نحن</a>
+      <a href="contact.html">اتصل بنا</a>
+    </nav>
+
+    <a href="contact.html" class="contact-btn">طلب عرض سعر</a>
+
+    <button class="burger" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">الرئيسية</a>
+  <a href="#">المنتجات</a>
+  <a href="#">المعدات</a>
+  <a href="#">المشاريع</a>
+  <a href="#">من نحن</a>
+  <a href="contact.html">اتصل بنا</a>
+  <a href="contact.html" class="mobile-contact">طلب عرض سعر</a>
+</div>
+
+<script>
+  function toggleMenu() {
+    document.getElementById("mobileMenu").classList.toggle("active");
+  }
+</script>
